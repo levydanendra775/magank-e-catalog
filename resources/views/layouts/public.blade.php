@@ -89,22 +89,43 @@
         }
 
         .navbar-public {
-            /* Start: fully solid (matches hero dark bg) */
             background: var(--primary);
-            padding: 16px 0;
+            padding: 10px 0;
             position: sticky;
             top: 0;
-            z-index: 1000;
+            z-index: 1050;
             /* Smooth transition for glass morph */
-            transition: background 0.4s ease,
+            transition: background 0.35s ease,
                 padding 0.3s ease,
-                box-shadow 0.4s ease,
-                transform 0.4s cubic-bezier(0.2, 0.6, 0.2, 1),
-                backdrop-filter 0.4s ease;
+                box-shadow 0.35s ease,
+                backdrop-filter 0.35s ease;
             animation: nav-slide-down 0.6s cubic-bezier(0.2, 0.6, 0.2, 1) both;
         }
 
-        /* Scrolled state — glassmorphism dark */
+        /* Khusus halaman Beranda: Navbar melayang transparan langsung di atas gambar hero */
+        .navbar-public.is-home-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(8, 20, 15, 0.8) 0%, rgba(8, 20, 15, 0.3) 65%, transparent 100%);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: none;
+        }
+
+        /* Scrolled state — glassmorphism dark mewah */
+        .navbar-public.is-home-nav.nav-glass,
+        .navbar-public.nav-glass {
+            background: rgba(14, 28, 22, 0.95) !important;
+            backdrop-filter: blur(18px) !important;
+            -webkit-backdrop-filter: blur(18px) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            padding: 8px 0;
+        }
+
         .navbar-public.nav-glass::after {
             content: '';
             position: absolute;
@@ -112,7 +133,7 @@
             right: 0;
             bottom: -20px;
             height: 20px;
-            background: linear-gradient(to bottom, rgba(15, 26, 22, 0.5), transparent);
+            background: linear-gradient(to bottom, rgba(15, 26, 22, 0.4), transparent);
             pointer-events: none;
         }
 
@@ -126,6 +147,9 @@
         .navbar-logo-dinas {
             transition: opacity 0.25s ease, transform 0.25s ease;
             filter: brightness(1.05);
+            height: 38px;
+            width: auto;
+            object-fit: contain;
         }
 
         .navbar-logo-tourism:hover,
@@ -464,7 +488,7 @@
         /* Divider between logos — tint gold supaya senada dengan tombol/accent, bukan abu-abu netral */
         .nav-logo-divider-line {
             width: 1px;
-            height: 36px;
+            height: 26px;
             background: rgba(200, 155, 60, 0.35);
             margin: 0 4px;
             flex-shrink: 0;
@@ -860,21 +884,21 @@
 <body>
 
     <!-- NAVBAR — Floating Style -->
-    <nav class="navbar-public" id="mainNavbar">
+    <nav class="navbar-public {{ request()->routeIs('home') ? 'is-home-nav' : '' }}" id="mainNavbar">
         <div class="container">
             <div class="d-flex justify-content-between align-items-center">
                 <a href="{{ route('home') }}" class="text-decoration-none">
                     <div class="d-flex align-items-center gap-2">
                         {{-- Logo Magetan Tourism (JANGAN DIUBAH) --}}
                         <img src="{{ asset('images/magetan-tourism.png') }}" alt="Magetan Tourism"
-                            class="navbar-logo-tourism" style="height:50px; width:auto; object-fit:contain;">
+                            class="navbar-logo-tourism" style="height:38px; width:auto; object-fit:contain;">
                         {{-- Divider --}}
                         <div class="nav-logo-divider-line"></div>
                         {{-- Lambang resmi Kabupaten Magetan (JANGAN DIUBAH) --}}
                         <img src="{{ asset('images/lambang-magetan.png') }}" alt="Lambang Kabupaten Magetan"
-                            class="navbar-logo-dinas" style="height:50px; width:auto; object-fit:contain;">
+                            class="navbar-logo-dinas" style="height:38px; width:auto; object-fit:contain;">
                         {{-- Teks Dinas (JANGAN DIUBAH) --}}
-                        <div class="navbar-brand-text d-none d-lg-block" style="line-height:1.25;">
+                        <div class="navbar-brand-text d-none d-lg-block" style="line-height:1.2;">
                             DINAS KEBUDAYAAN DAN PARIWISATA
                             <span>KABUPATEN MAGETAN</span>
                         </div>
@@ -1191,7 +1215,7 @@
 
             function updateNav() {
                 const currentY = window.scrollY;
-                const pastThreshold = currentY > 60;
+                const pastThreshold = currentY > 40;
 
                 // Glass morph effect saja — navbar tetap selalu tampil,
                 // tidak disembunyikan saat scroll ke bawah (lebih cocok
@@ -1200,6 +1224,9 @@
 
                 ticking = false;
             }
+
+            // Jalankan awal untuk inisialisasi state navbar
+            updateNav();
 
             window.addEventListener('scroll', () => {
                 if (!ticking) {

@@ -72,12 +72,32 @@
         }
 
         .hero-section {
-            min-height: 80vh;
+            height: 100vh;
+            min-height: 100vh;
+            max-height: 100vh;
             background-color: var(--primary-dark);
             display: flex;
             align-items: center;
             position: relative;
             overflow: hidden;
+            padding-top: 65px;
+            padding-bottom: 25px;
+        }
+
+        /* Gradient mask agar teks kiri terbaca tajam, sementara pemandangan kanan tetap jernih */
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(8, 20, 15, 0.88) 0%,
+                rgba(8, 20, 15, 0.68) 42%,
+                rgba(8, 20, 15, 0.25) 75%,
+                rgba(8, 20, 15, 0.1) 100%
+            );
+            z-index: 2;
+            pointer-events: none;
         }
 
         /* ── Hero Background Slideshow (Rotates every 5s) ── */
@@ -143,12 +163,14 @@
         /* ── Title ── */
         .hero-title {
             font-family: 'Fraunces', serif;
-            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            font-size: clamp(2rem, 3.8vw, 3.3rem);
             color: #fff;
             line-height: 1.1;
             font-weight: 600;
             letter-spacing: -0.02em;
+            margin-bottom: 0.85rem !important;
             animation: hero-blur-in 1s cubic-bezier(0.2, 0.6, 0.2, 1) 0.2s both;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
         }
 
         .hero-title .highlight {
@@ -166,11 +188,13 @@
 
         /* ── Subtitle ── */
         .hero-subtitle {
-            color: rgba(255, 255, 255, 0.65);
-            font-size: 1.08rem;
-            line-height: 1.75;
-            max-width: 500px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.95rem;
+            line-height: 1.55;
+            max-width: 520px;
+            margin-bottom: 1.25rem !important;
             animation: hero-blur-in 1s cubic-bezier(0.2, 0.6, 0.2, 1) 0.38s both;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
         }
 
         /* ── CTA row ── */
@@ -182,15 +206,15 @@
             background: var(--accent);
             color: var(--primary-dark);
             border: none;
-            padding: 13px 28px;
+            padding: 10px 22px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             transition: all 0.25s ease;
-            box-shadow: 0 4px 24px rgba(200, 155, 60, 0.35);
+            box-shadow: 0 4px 20px rgba(200, 155, 60, 0.35);
             position: relative;
             overflow: hidden;
             text-decoration: none !important;
@@ -216,13 +240,13 @@
         }
 
         .btn-hero-ghost {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: rgba(255, 255, 255, 0.85);
-            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: rgba(255, 255, 255, 0.95);
+            padding: 9px 20px;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -240,20 +264,23 @@
 
         /* ── Stat cards ── */
         .hero-stats-grid {
+            margin-top: 1.4rem !important;
             animation: hero-fade-up 1s cubic-bezier(0.2, 0.6, 0.2, 1) 0.4s both;
         }
 
         .hero-stat-card {
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 16px;
-            padding: 28px 20px;
+            background: rgba(15, 34, 26, 0.48);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            padding: 12px 16px;
             text-align: center;
             color: #fff;
             transition: all 0.35s cubic-bezier(0.2, 0.6, 0.2, 1);
-            backdrop-filter: blur(16px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             position: relative;
             overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
 
         .hero-stat-card::before {
@@ -269,10 +296,10 @@
         }
 
         .hero-stat-card:hover {
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(15, 34, 26, 0.68);
             border-color: rgba(200, 155, 60, 0.4);
-            transform: translateY(-6px);
-            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
         }
 
         .hero-stat-card:hover::before {
@@ -280,33 +307,33 @@
         }
 
         .hero-stat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: rgba(200, 155, 60, 0.12);
-            border: 1px solid rgba(200, 155, 60, 0.2);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(200, 155, 60, 0.15);
+            border: 1px solid rgba(200, 155, 60, 0.25);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
+            font-size: 0.95rem;
             color: var(--accent);
-            margin-bottom: 14px;
+            margin-bottom: 6px;
         }
 
         .hero-stat-num {
-            font-size: 2rem;
+            font-size: 1.4rem;
             font-weight: 700;
             font-family: 'Fraunces', serif;
             color: #fff;
-            line-height: 1;
-            margin-bottom: 6px;
+            line-height: 1.1;
+            margin-bottom: 2px;
             animation: counter-in 0.6s cubic-bezier(0.2, 0.6, 0.2, 1) 0.7s both;
         }
 
         .hero-stat-label {
-            font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.5);
-            letter-spacing: 0.3px;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.75);
+            letter-spacing: 0.2px;
         }
 
         /* ===== SECTIONS ===== */
@@ -1172,10 +1199,12 @@
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 991px) {
             .hero-section {
+                height: auto;
                 min-height: 100svh;
-                padding: 80px 0 60px;
+                max-height: none;
+                padding: 85px 0 40px;
             }
         }
     </style>
@@ -1202,26 +1231,26 @@
 
 
         <div class="container">
-            <div class="row align-items-center gy-5 py-5">
+            <div class="row align-items-center gy-3 py-0">
 
                 <!-- LEFT: Text -->
                 <div class="col-lg-8 col-xl-7">
 
                     <!-- Title -->
-                    <h1 class="hero-title mb-4">
+                    <h1 class="hero-title">
                         Jelajahi<br>
                         <span class="highlight">Wisata & Event</span><br>
                         Magetan
                     </h1>
 
                     <!-- Subtitle -->
-                    <p class="hero-subtitle mb-5">
+                    <p class="hero-subtitle">
                         Temukan destinasi wisata menakjubkan, event menarik, dan informasi pariwisata lengkap Kabupaten
                         Magetan dalam satu platform.
                     </p>
 
                     <!-- CTA Buttons -->
-                    <div class="hero-cta-row d-flex gap-3 flex-wrap">
+                    <div class="hero-cta-row d-flex gap-2 gap-sm-3 flex-wrap">
                         <a href="{{ route('public.wisata') }}" class="btn-hero-primary">
                             <i class="fa-solid fa-map-location-dot"></i>
                             Jelajahi Wisata
@@ -1247,9 +1276,9 @@
                             ],
                         ];
                     @endphp
-                    <div class="hero-stats-grid d-flex gap-3 mt-5 flex-wrap">
+                    <div class="hero-stats-grid d-flex gap-2 gap-sm-3 mt-3 flex-wrap">
                         @foreach ($heroStats as $stat)
-                            <div class="hero-stat-card flex-fill" style="min-width:140px;">
+                            <div class="hero-stat-card flex-fill" style="min-width:130px;">
                                 <div class="hero-stat-icon">
                                     <i class="fa-solid {{ $stat['icon'] }}"></i>
                                 </div>
@@ -1257,7 +1286,7 @@
                                 <div class="hero-stat-label">{{ $stat['label'] }}</div>
                             </div>
                         @endforeach
-                        <div class="hero-stat-card flex-fill" style="min-width:140px;">
+                        <div class="hero-stat-card flex-fill" style="min-width:130px;">
                             <div class="hero-stat-icon">
                                 <i class="fa-solid fa-star"></i>
                             </div>
