@@ -942,20 +942,40 @@
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2"
                                 style="border-radius:14px; background:rgba(18,36,29,0.96); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,0.12) !important; min-width:240px; padding:8px;">
-                                <li
-                                    class="px-3 py-2 text-white-50 small border-bottom border-secondary border-opacity-25 mb-1">
-                                    <div class="fw-bold text-white text-truncate">{{ $publicUser->name }}</div>
-                                    <div class="text-truncate" style="font-size:0.75rem;">{{ $publicUser->email }}
-                                    </div>
+                                <li class="border-bottom border-secondary border-opacity-25 mb-1 pb-1">
+                                    <a href="{{ route('profile.edit') }}"
+                                        class="dropdown-item py-2 px-3 rounded-2 text-decoration-none d-flex align-items-center justify-content-between"
+                                        style="color:rgba(255,255,255,0.9); background:rgba(255,255,255,0.05); transition: all 0.2s;"
+                                        title="Klik untuk melihat & mengedit profil">
+                                        <div style="min-width:0;" class="me-2">
+                                            <div class="fw-bold text-white text-truncate d-flex align-items-center gap-1">
+                                                <span>{{ $publicUser->name }}</span>
+                                                <i class="fa-solid fa-circle-check text-warning" style="font-size:0.75rem;"></i>
+                                            </div>
+                                            <div class="text-truncate text-white-50" style="font-size:0.75rem;">{{ $publicUser->email }}</div>
+                                        </div>
+                                        <span class="badge text-dark fw-bold" style="background:var(--accent); font-size:0.68rem; padding:4px 7px; border-radius:6px; white-space:nowrap;">
+                                            <i class="fa-solid fa-user-pen me-1"></i>Profil
+                                        </span>
+                                    </a>
                                     @if ($adminUser && $webUser)
-                                        <span class="badge bg-warning text-dark mt-1" style="font-size:0.68rem;"><i
-                                                class="fa-solid fa-layer-group me-1"></i>Sesi Concurrent (Admin &
-                                            User)</span>
+                                        <div class="px-3 pt-1">
+                                            <span class="badge bg-warning text-dark" style="font-size:0.68rem;"><i
+                                                    class="fa-solid fa-layer-group me-1"></i>Sesi Concurrent (Admin &
+                                                User)</span>
+                                        </div>
                                     @elseif($adminUser)
-                                        <span class="badge bg-success mt-1" style="font-size:0.68rem;"><i
-                                                class="fa-solid fa-user-shield me-1"></i>Sesi Admin Aktif</span>
+                                        <div class="px-3 pt-1">
+                                            <span class="badge bg-success" style="font-size:0.68rem;"><i
+                                                    class="fa-solid fa-user-shield me-1"></i>Sesi Admin Aktif</span>
+                                        </div>
                                     @endif
                                 </li>
+                                <li><a class="dropdown-item py-2 px-3 rounded-2"
+                                        href="{{ route('profile.edit') }}"
+                                        style="color:rgba(255,255,255,0.9); font-size:0.88rem; transition: background 0.2s;">
+                                        <i class="fa-solid fa-id-badge me-2" style="color:#38bdf8;"></i>Profil Akun Saya
+                                    </a></li>
                                 @if ($adminUser || ($webUser && $webUser->hasAnyRole(['Admin', 'Petugas'])))
                                     <li><a class="dropdown-item py-2 px-3 rounded-2"
                                             href="{{ route('admin.dashboard') }}"
@@ -1030,9 +1050,21 @@
                                 class="fa-regular fa-newspaper"></i>Berita</a>
                         @if ($publicUser)
                             <hr style="border-color:rgba(255,255,255,0.12); margin:8px 0;">
-                            <div class="px-2 py-1 text-white-50 small">
-                                Halo, <strong class="text-white">{{ $publicUser->name }}</strong>
-                            </div>
+                            <a href="{{ route('profile.edit') }}"
+                                class="d-flex align-items-center justify-content-between px-3 py-2 text-decoration-none rounded-3 mb-2"
+                                style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);">
+                                <div style="min-width:0;" class="me-2">
+                                    <div class="small text-white-50" style="font-size:0.72rem;">Akun Masuk</div>
+                                    <strong class="text-white text-truncate d-block">{{ $publicUser->name }}</strong>
+                                    <div class="text-white-50 small text-truncate" style="font-size:0.75rem;">{{ $publicUser->email }}</div>
+                                </div>
+                                <span class="badge text-dark fw-bold" style="background:var(--accent); font-size:0.75rem;">
+                                    <i class="fa-solid fa-user-pen me-1"></i>Profil
+                                </span>
+                            </a>
+                            <a href="{{ route('profile.edit') }}" class="nav-link-custom fw-bold">
+                                <i class="fa-solid fa-id-badge me-2" style="color:#38bdf8;"></i>Profil Akun Saya
+                            </a>
                             @if ($adminUser || ($webUser && $webUser->hasAnyRole(['Admin', 'Petugas'])))
                                 <a href="{{ route('admin.dashboard') }}" class="nav-link-custom fw-bold">
                                     <i class="fa-solid fa-gauge me-2" style="color:var(--accent);"></i>Dashboard Admin

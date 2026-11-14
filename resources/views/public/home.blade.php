@@ -1564,17 +1564,40 @@
 
                                 <div class="wc-overlay"></div>
 
-                                {{-- Top bar: date badge & arrow --}}
+                                {{-- Top bar: date badge, status badge & arrow --}}
+                                @php
+                                    $isExpired = $event->tanggal->isPast() && !$event->tanggal->isToday();
+                                    $isToday   = $event->tanggal->isToday();
+                                @endphp
                                 <div class="d-flex justify-content-between align-items-start"
                                     style="position:absolute;top:16px;left:16px;right:16px;z-index:3;">
-                                    <div
-                                        style="background:var(--accent);color:var(--primary-dark);border-radius:12px;padding:6px 12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,0.3);backdrop-filter:blur(8px);">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <div
-                                            style="font-size:1.15rem;line-height:1;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;">
-                                            {{ $event->tanggal->format('d') }}</div>
-                                        <div
-                                            style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.5px;font-weight:700;">
-                                            {{ $event->tanggal->format('M Y') }}</div>
+                                            style="background:var(--accent);color:var(--primary-dark);border-radius:12px;padding:6px 12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,0.3);backdrop-filter:blur(8px);">
+                                            <div
+                                                style="font-size:1.15rem;line-height:1;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;">
+                                                {{ $event->tanggal->format('d') }}</div>
+                                            <div
+                                                style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.5px;font-weight:700;">
+                                                {{ $event->tanggal->format('M Y') }}</div>
+                                        </div>
+
+                                        @if ($isExpired)
+                                            <span class="badge"
+                                                style="background:rgba(220,53,69,0.92);backdrop-filter:blur(8px);font-size:0.68rem;padding:5px 10px;border-radius:100px;border:1px solid rgba(255,255,255,0.25);box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+                                                <i class="fa-solid fa-clock-rotate-left me-1"></i>Terlewat
+                                            </span>
+                                        @elseif ($isToday)
+                                            <span class="badge"
+                                                style="background:rgba(234,179,8,0.96);backdrop-filter:blur(8px);color:#14261F;font-size:0.68rem;padding:5px 10px;border-radius:100px;border:1px solid rgba(255,255,255,0.3);box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+                                                <i class="fa-solid fa-bolt me-1 text-danger"></i>Hari Ini
+                                            </span>
+                                        @else
+                                            <span class="badge"
+                                                style="background:rgba(16,185,129,0.92);backdrop-filter:blur(8px);font-size:0.68rem;padding:5px 10px;border-radius:100px;border:1px solid rgba(255,255,255,0.25);box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+                                                <i class="fa-solid fa-calendar-check me-1"></i>Mendatang
+                                            </span>
+                                        @endif
                                     </div>
                                     <div class="wc-arrow" style="position:static;">
                                         <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.8rem;"></i>
@@ -1621,7 +1644,7 @@
                     <div data-aos="fade-up">
                         <div class="section-badge"><i class="fa-regular fa-newspaper me-2"></i>Berita Terkini</div>
                         <h2 class="section-title mb-2">Kabar Pariwisata Magetan</h2>
-                        <p class="text-muted mb-0">Informasi terbaru seputar wisata dan UMKM Magetan</p>
+                        <p class="text-muted mb-0">Informasi terbaru seputar pariwisata dan kegiatan budaya Magetan</p>
                     </div>
                     <a href="{{ route('public.berita') }}"
                         class="btn-interactive btn-interactive-forest btn-interactive-md d-none d-md-inline-flex"

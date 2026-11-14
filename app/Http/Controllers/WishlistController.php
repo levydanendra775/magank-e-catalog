@@ -9,7 +9,8 @@ class WishlistController extends Controller
 {
     public function toggle(Wisata $wisata)
     {
-        if (!auth()->check()) {
+        $user = \Illuminate\Support\Facades\Auth::guard('web')->user() ?? \Illuminate\Support\Facades\Auth::guard('admin')->user();
+        if (!$user) {
             return response()->json([
                 'success' => false,
                 'message' => 'Silakan login terlebih dahulu untuk menyukai wisata.',
@@ -17,7 +18,6 @@ class WishlistController extends Controller
             ], 401);
         }
 
-        $user = auth()->user();
         $exists = $wisata->wishlistedBy()->where('user_id', $user->id)->exists();
 
         if ($exists) {
@@ -42,7 +42,10 @@ class WishlistController extends Controller
 
     public function index()
     {
-        $user = auth()->user();
+        $user = \Illuminate\Support\Facades\Auth::guard('web')->user() ?? \Illuminate\Support\Facades\Auth::guard('admin')->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
         $wishlist = $user->wishlist()
             ->where('status_publish', true)
             ->withAvg('ratings', 'rating')

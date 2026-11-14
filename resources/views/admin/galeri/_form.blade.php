@@ -15,7 +15,7 @@
                 <div class="col-md-4">
                     <label class="form-label fw-semibold">Kategori <span class="text-danger">*</span></label>
                     <select name="kategori" class="form-select" required>
-                        @foreach(['Wisata', 'Event', 'UMKM', 'Kuliner', 'Penginapan', 'Lainnya'] as $kat)
+                        @foreach(['Wisata', 'Event', 'Lainnya'] as $kat)
                             <option value="{{ $kat }}" {{ old('kategori', $item?->kategori) == $kat ? 'selected' : '' }}>{{ $kat }}</option>
                         @endforeach
                     </select>

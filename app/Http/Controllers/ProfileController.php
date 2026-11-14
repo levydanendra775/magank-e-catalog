@@ -16,9 +16,23 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        return view('profile.edit', [
-            'user' => $request->user(),
-        ]);
+        $user = Auth::guard('web')->user() ?? Auth::guard('admin')->user() ?? $request->user();
+
+        // Load wishlist items
+        $wishlist = $user->wishlist()
+            ->where('status_publish', true)
+            ->withAvg('ratings', 'rating')
+            ->withCount('ratings')
+            ->latest('wishlists.created_at')
+            ->get();
+
+        // Load user's ratings & reviews
+        $ratings = $user->wisataRatings()
+            ->with('wisata')
+            ->latest()
+            ->get();
+
+        return view('profile.edit', compact('user', 'wishlist', 'ratings'));
     }
 
     /**
@@ -26,15 +40,19 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = Auth::guard('web')->user() ?? Auth::guard('admin')->user() ?? $request->user();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $user->fill($request->validated());
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
         }
 
-        $request->user()->save();
+        $user->save();
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.edit')
+            ->with('status', 'profile-updated')
+            ->with('success', 'Informasi profil berhasil diperbarui!');
     }
 
     /**
@@ -42,13 +60,18 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        $user = Auth::guard('web')->user() ?? Auth::guard('admin')->user() ?? $request->user();
+
         $request->validateWithBag('userDeletion', [
-            'password' => ['required', 'current_password'],
+            'password' => ['required', function ($attribute, $value, $fail) use ($user) {
+                if (!\Illuminate\Support\Facades\Hash::check($value, $user->password)) {
+                    $fail('Kata sandi tidak cocok.');
+                }
+            }],
         ]);
 
-        $user = $request->user();
-
-        Auth::logout();
+        Auth::guard('web')->logout();
+        Auth::guard('admin')->logout();
 
         $user->delete();
 

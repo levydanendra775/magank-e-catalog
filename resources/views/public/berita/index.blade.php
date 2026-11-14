@@ -96,7 +96,7 @@
             <i class="fa-regular fa-newspaper me-1 text-warning"></i> KABAR TERKINI
         </span>
         <h1 class="fw-bold mb-2" style="font-family:'Plus Jakarta Sans',sans-serif;">Berita & Informasi Magetan</h1>
-        <p class="mb-0 text-white-50">Update terbaru seputar pariwisata, kegiatan budaya, dan UMKM Kabupaten Magetan</p>
+        <p class="mb-0 text-white-50">Update terbaru seputar pariwisata dan kegiatan budaya Kabupaten Magetan</p>
     </div>
 </div>
 

@@ -27,10 +27,24 @@
     inset: 0;
     width: 100%; height: 100%;
     object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.2,0.6,0.2,1);
+    transition: transform 0.6s cubic-bezier(0.2,0.6,0.2,1), filter 0.4s ease;
 }
 
 .event-card-3d:hover .ec-img { transform: scale(1.08); }
+
+/* Expired Card Visual Cue */
+.event-card-3d.is-expired .ec-img {
+    filter: saturate(0.85);
+}
+
+.event-card-3d.is-expired::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 18, 14, 0.15);
+    z-index: 2;
+    pointer-events: none;
+}
 
 .event-card-3d .ec-overlay {
     position: absolute;
@@ -58,6 +72,7 @@
     font-size: 0.85rem;
     transition: all 0.25s cubic-bezier(0.2,0.6,0.2,1);
     transform: rotate(-45deg);
+    flex-shrink: 0;
 }
 
 .event-card-3d:hover .ec-arrow {
@@ -80,6 +95,57 @@
     border-radius: 20px 20px 0 0;
 }
 .event-card-3d:hover::after { opacity: 1; }
+
+/* Status Badges */
+.event-status-badge {
+    border-radius: 100px;
+    padding: 6px 13px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* Filter Pills */
+.event-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    color: var(--text-dark);
+    background: #fff;
+    border: 1.5px solid #dce4dd;
+    transition: all 0.25s ease;
+}
+
+.event-filter-pill:hover {
+    background: #f0f5f1;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.event-filter-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(31, 58, 52, 0.22);
+}
+
+.event-filter-pill .badge {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+}
 </style>
 @endpush
 
@@ -100,11 +166,44 @@
     </div>
 </div>
 
+{{-- Filter Status Event Tabs --}}
+<div class="bg-light border-bottom py-3">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <a href="{{ route('public.event') }}" class="event-filter-pill {{ ($filter ?? 'all') === 'all' ? 'active' : '' }}">
+                    <i class="fa-solid fa-list-ul"></i>
+                    <span>Semua Event</span>
+                    <span class="badge {{ ($filter ?? 'all') === 'all' ? 'bg-white text-dark' : 'bg-secondary bg-opacity-25 text-dark' }} rounded-pill">{{ $totalAll ?? $events->total() }}</span>
+                </a>
+                <a href="{{ route('public.event', ['filter' => 'mendatang']) }}" class="event-filter-pill {{ ($filter ?? '') === 'mendatang' ? 'active' : '' }}">
+                    <i class="fa-solid fa-calendar-check text-success"></i>
+                    <span>Event Mendatang</span>
+                    <span class="badge {{ ($filter ?? '') === 'mendatang' ? 'bg-white text-dark' : 'bg-success bg-opacity-10 text-success' }} rounded-pill">{{ $totalUpcoming ?? 0 }}</span>
+                </a>
+                <a href="{{ route('public.event', ['filter' => 'terlewat']) }}" class="event-filter-pill {{ ($filter ?? '') === 'terlewat' ? 'active' : '' }}">
+                    <i class="fa-solid fa-clock-rotate-left text-danger"></i>
+                    <span>Event Terlewat</span>
+                    <span class="badge {{ ($filter ?? '') === 'terlewat' ? 'bg-white text-dark' : 'bg-danger bg-opacity-10 text-danger' }} rounded-pill">{{ $totalPast ?? 0 }}</span>
+                </a>
+            </div>
+
+            <div class="text-muted small">
+                Menampilkan <strong>{{ $events->count() }}</strong> dari <strong>{{ $events->total() }}</strong> event
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="container py-5">
     <div class="row g-4">
         @forelse($events as $event)
+        @php
+            $isExpired = $event->tanggal->isPast() && !$event->tanggal->isToday();
+            $isToday   = $event->tanggal->isToday();
+        @endphp
         <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 80 }}">
-            <div class="event-card-3d" data-tilt>
+            <div class="event-card-3d {{ $isExpired ? 'is-expired' : '' }}" data-tilt>
                 @if($event->poster)
                     <img class="ec-img" src="{{ Storage::url($event->poster) }}" alt="{{ $event->judul }}" loading="lazy">
                 @else
@@ -115,12 +214,31 @@
 
                 <div class="ec-overlay"></div>
 
-                {{-- Top: Date Badge & Arrow --}}
+                {{-- Top: Date Badge, Status Badge & Arrow --}}
                 <div class="d-flex justify-content-between align-items-start" style="position:absolute;top:18px;left:18px;right:18px;z-index:3;">
-                    <div style="background:var(--accent);color:var(--primary-dark);border-radius:12px;padding:6px 14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,0.3);backdrop-filter:blur(8px);">
-                        <div style="font-size:1.2rem;line-height:1;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;">{{ $event->tanggal->format('d') }}</div>
-                        <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.5px;font-weight:700;">{{ $event->tanggal->format('M Y') }}</div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        {{-- Date Badge --}}
+                        <div style="background:var(--accent);color:var(--primary-dark);border-radius:12px;padding:6px 14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,0.3);backdrop-filter:blur(8px);">
+                            <div style="font-size:1.2rem;line-height:1;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;">{{ $event->tanggal->format('d') }}</div>
+                            <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.5px;font-weight:700;">{{ $event->tanggal->format('M Y') }}</div>
+                        </div>
+
+                        {{-- Status Badge (Mendatang / Terlewat / Hari Ini) --}}
+                        @if ($isExpired)
+                            <span class="event-status-badge" style="background: rgba(220, 53, 69, 0.92); box-shadow: 0 4px 14px rgba(220, 53, 69, 0.45);">
+                                <i class="fa-solid fa-clock-rotate-left"></i> Terlewat
+                            </span>
+                        @elseif ($isToday)
+                            <span class="event-status-badge" style="background: rgba(234, 179, 8, 0.96); color: #14261F; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.45);">
+                                <i class="fa-solid fa-bolt text-danger"></i> Hari Ini
+                            </span>
+                        @else
+                            <span class="event-status-badge" style="background: rgba(16, 185, 129, 0.92); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);">
+                                <i class="fa-solid fa-calendar-check"></i> Mendatang
+                            </span>
+                        @endif
                     </div>
+
                     <div class="ec-arrow">
                         <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.8rem;"></i>
                     </div>
@@ -152,8 +270,14 @@
         </div>
         @empty
         <div class="col-12 text-center py-5 text-muted">
-            <i class="fa-solid fa-calendar-days fa-3x mb-3 opacity-25"></i>
-            <p>Belum ada event yang dijadwalkan.</p>
+            <i class="fa-solid fa-calendar-xmark fa-3x mb-3 opacity-25"></i>
+            <h5 class="fw-bold">Tidak ada event ditemukan</h5>
+            <p class="small">Belum ada agenda event pada kategori ini.</p>
+            @if(request()->has('filter'))
+                <a href="{{ route('public.event') }}" class="btn btn-outline-success btn-sm rounded-pill px-3 py-2 mt-2">
+                    <i class="fa-solid fa-rotate-left me-1"></i>Tampilkan Semua Event
+                </a>
+            @endif
         </div>
         @endforelse
     </div>

@@ -70,10 +70,29 @@ public function wisataDetail($slug)
     return view('public.wisata.detail', compact('wisata'));
 }
 
-    public function event()
+    public function event(Request $request)
     {
-        $events = Event::where('status', true)->orderBy('tanggal')->paginate(9);
-        return view('public.event.index', compact('events'));
+        $filter = $request->get('filter', 'all');
+        $query  = Event::where('status', true);
+        $today  = now()->toDateString();
+
+        $totalUpcoming = Event::where('status', true)->where('tanggal', '>=', $today)->count();
+        $totalPast     = Event::where('status', true)->where('tanggal', '<', $today)->count();
+        $totalAll      = Event::where('status', true)->count();
+
+        if ($filter === 'mendatang') {
+            $query->where('tanggal', '>=', $today)->orderBy('tanggal', 'asc');
+        } elseif ($filter === 'terlewat') {
+            $query->where('tanggal', '<', $today)->orderBy('tanggal', 'desc');
+        } else {
+            // Prioritaskan event mendatang terlebih dahulu, kemudian event yang sudah terlewat
+            $query->orderByRaw("CASE WHEN tanggal >= '{$today}' THEN 0 ELSE 1 END")
+                  ->orderBy('tanggal', 'asc');
+        }
+
+        $events = $query->paginate(9)->withQueryString();
+
+        return view('public.event.index', compact('events', 'filter', 'totalUpcoming', 'totalPast', 'totalAll'));
     }
 
     public function eventDetail($id)

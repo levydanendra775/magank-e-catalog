@@ -101,7 +101,19 @@
                         </span>
                     </td>
                     <td>
-                        <div class="small fw-semibold text-dark"><i class="fa-solid fa-calendar me-1 text-warning"></i>{{ $e->tanggal->format('d M Y') }}</div>
+                        <div class="small fw-semibold text-dark d-flex align-items-center gap-1 flex-wrap">
+                            <i class="fa-solid fa-calendar me-1 text-warning"></i>
+                            <span>{{ $e->tanggal->format('d M Y') }}</span>
+                            @if($e->tanggal->isPast() && !$e->tanggal->isToday())
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-0.5" style="font-size:0.68rem;" title="Tanggal event sudah terlewat">
+                                    <i class="fa-solid fa-clock-rotate-left me-1"></i>Selesai / Lewat
+                                </span>
+                            @else
+                                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5" style="font-size:0.68rem;" title="Event mendatang / aktif">
+                                    <i class="fa-solid fa-circle-check me-1"></i>Mendatang
+                                </span>
+                            @endif
+                        </div>
                         @if($e->jam)
                             <div class="small text-muted font-mono"><i class="fa-solid fa-clock me-1"></i>{{ $e->jam }}</div>
                         @endif
