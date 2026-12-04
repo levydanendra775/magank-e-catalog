@@ -6,8 +6,8 @@
 @push('styles')
     <style>
         /* =============================================
-                                   HERO PREMIUM — 21st.dev Inspired
-                                ============================================= */
+           HERO SECTION
+        ============================================= */
         @keyframes hero-blur-in {
             from {
                 opacity: 0;
@@ -596,8 +596,8 @@
         }
 
         /* =============================================
-                                   WISATA CARD — 21st.dev "3D Card" Style
-                                ============================================= */
+           WISATA CARD — 3D Card Style
+        ============================================= */
         .wisata-card-3d {
             border-radius: 20px;
             overflow: hidden;
@@ -851,8 +851,8 @@
         }
 
         /* =============================================
-                                   21st.dev AURORA BENTO CTA SECTION
-                                ============================================= */
+           CTA SECTION
+        ============================================= */
         .cta-aurora-wrapper {
             position: relative;
             padding: 40px 0 90px;
@@ -1434,7 +1434,7 @@
                 <div class="row g-3" id="wisata-grid">
                     @foreach ($wisata as $w)
                         <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 100 }}">
-                            {{-- 3D Card — inspired by 21st.dev / Kavi Katiyar "3D Card" --}}
+                            {{-- 3D Card --}}
                             <div class="wisata-card-3d" data-tilt>
 
                                 {{-- Full-bleed image --}}
@@ -1519,7 +1519,7 @@
 
     @push('scripts')
         <script>
-            // ── 3D Tilt Effect — wisata cards (21st.dev style) ──
+            // 3D Tilt Effect untuk kartu wisata
             document.querySelectorAll('[data-tilt]').forEach(card => {
                 let bounds;
                 const INTENSITY = 12; // degrees max tilt
@@ -1738,7 +1738,7 @@
         </section>
     @endif
 
-    <!-- ===== CTA AURORA BENTO 21ST.DEV ===== -->
+    <!-- ===== CTA SECTION ===== -->
     <section class="cta-aurora-wrapper">
         <div class="container">
             <div class="cta-aurora-card" data-aos="zoom-in" data-aos-duration="900">

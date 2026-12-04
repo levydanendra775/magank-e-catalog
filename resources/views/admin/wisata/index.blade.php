@@ -2,7 +2,7 @@
 @section('title', 'Destinasi Wisata')
 @section('content')
 
-<!-- Top Metric Stats Header (Inspired by 21st.dev Dashboard) -->
+<!-- Top Metric Stats Header -->
 <div class="row g-4 mb-4">
     <div class="col-12 col-sm-6 col-xl-3">
         <div class="stat-card">

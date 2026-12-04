@@ -4,7 +4,7 @@
 @push('styles')
 <style>
 /* =============================================
-   21st.dev WISATA CARD SYSTEM
+   WISATA CARD SYSTEM
 ============================================= */
 .wisata-card-21st {
     position: relative;

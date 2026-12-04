@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    {{-- 21st.dev / shadcn Simple Pagination Component --}}
+    {{-- Custom Simple Pagination Component --}}
     <nav data-slot="pagination" role="navigation" aria-label="Pagination Navigation" class="pagination-21st-nav">
         <ul data-slot="pagination-content" class="pagination-21st-content">
             {{-- Previous Page Link --}}

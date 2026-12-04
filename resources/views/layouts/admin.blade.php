@@ -59,7 +59,7 @@
         }
 
         /* =========================================================
-           COLLAPSIBLE SIDEBAR SYSTEM (Matching 21st.dev UX & Landing Page Colors)
+           COLLAPSIBLE SIDEBAR SYSTEM
            ========================================================= */
         .sidebar {
             width: var(--sidebar-expanded);
@@ -380,7 +380,7 @@
             border: 1px solid rgba(31, 58, 52, 0.1);
         }
 
-        /* Stats Card Styling (21st.dev Style) */
+        /* Stats Card Styling */
         .stat-card {
             background: #ffffff;
             border: 1px solid var(--border-color);
@@ -508,7 +508,7 @@
             }
         }
 
-        /* 21st.dev Interactive Hover Button */
+        /* Interactive Hover Button */
         .btn-interactive {
             position: relative;
             display: inline-flex;
@@ -653,8 +653,7 @@
         }
 
         /* =========================================================
-           21st.dev / shadcn PAGINATION COMPONENT
-           Inspired by: 21st.dev / @reui_io
+           CUSTOM PAGINATION COMPONENT
            ========================================================= */
         .pagination-21st-nav {
             display: flex;
@@ -727,7 +726,7 @@
             font-size: 0.85rem;
         }
 
-        /* Active Page (Outline Variant in shadcn) */
+        /* Active Page */
         .btn-pagination-21st.active {
             background-color: #ffffff;
             color: var(--primary, #1F3A34);

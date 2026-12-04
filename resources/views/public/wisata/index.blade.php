@@ -36,7 +36,7 @@
 }
 
 /* =============================================
-   21st.dev WISATA CARD SYSTEM
+   WISATA CARD SYSTEM
 ============================================= */
 .wisata-card-21st {
     position: relative;
@@ -274,7 +274,7 @@
     50%       { box-shadow: 0 3px 20px rgba(200, 155, 60, 0.9); }
 }
 
-/* Origin UI Search Component Style (21st.dev inspired) */
+/* Search Component Style */
 .origin-ui-search-wrapper {
     position: relative;
     width: 100%;
@@ -363,7 +363,7 @@
     font-size: 0.95rem;
 }
 
-/* ── 21st.dev Animated Dropdown (Magetan Theme) ── */
+/* Animated Dropdown (Magetan Theme) */
 .dd21-wrapper {
     position: relative;
     width: 100%;
@@ -590,7 +590,7 @@
                         </button>
                     </div>
                 </div>
-                {{-- ── Dropdown Kategori (21st.dev style) ── --}}
+                {{-- Dropdown Kategori --}}
                 <div class="col-lg-3 col-md-4">
                     <input type="hidden" name="kategori" id="kategori-input" value="{{ request('kategori') }}">
                     <div class="dd21-wrapper" id="dd-kategori">
@@ -616,7 +616,7 @@
                     </div>
                 </div>
 
-                {{-- ── Dropdown Kecamatan (21st.dev style) ── --}}
+                {{-- Dropdown Kecamatan --}}
                 <div class="col-lg-3 col-md-4">
                     <input type="hidden" name="kecamatan" id="kecamatan-input" value="{{ request('kecamatan') }}">
                     <div class="dd21-wrapper" id="dd-kecamatan">
@@ -883,7 +883,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script>
-/* ── 21st.dev Animated Dropdown Logic ── */
+/* Animated Dropdown Logic */
 (function () {
     function initDropdown(wrapperId, inputId, labelId) {
         const wrapper = document.getElementById(wrapperId);

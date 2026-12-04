@@ -6,7 +6,7 @@
 @push('styles')
 <style>
     /* ==========================================================================
-       USER PROFILE STYLES — PESONA MAGETAN LUXURY EMERALD THEME
+       USER PROFILE STYLES
        ========================================================================== */
     .profile-page-wrapper {
         background: linear-gradient(180deg, #0d1e17 0%, #152d24 220px, #f4f7f4 220px, #f4f7f4 100%);
@@ -638,7 +638,7 @@
                                 </div>
                                 <h4 class="fw-bold text-dark mb-2">Belum Ada Wisata Disukai</h4>
                                 <p class="text-muted mb-4" style="max-width: 420px; margin-inline: auto;">
-                                    Jelajahi ragam destinasi eksotis di Magetan dan klik tombol suka ❤️ untuk menyimpannya di sini.
+                                    Jelajahi ragam destinasi wisata di Magetan dan klik tombol suka untuk menyimpannya di sini.
                                 </p>
                                 <a href="{{ route('public.wisata') }}" class="btn-profile-save">
                                     <i class="fa-solid fa-compass"></i>Mulai Eksplorasi Wisata
@@ -985,7 +985,7 @@
                                         </div>
                                         <h4 class="fw-bold text-dark mb-2">Belum Ada Wisata Disukai</h4>
                                         <p class="text-muted mb-4" style="max-width: 420px; margin-inline: auto;">
-                                            Jelajahi ragam destinasi eksotis di Magetan dan klik tombol suka ❤️ untuk menyimpannya di sini.
+                                            Jelajahi ragam destinasi wisata di Magetan dan klik tombol suka untuk menyimpannya di sini.
                                         </p>
                                         <a href="{{ route('public.wisata') }}" class="btn-profile-save">
                                             <i class="fa-solid fa-compass"></i>Mulai Eksplorasi Wisata

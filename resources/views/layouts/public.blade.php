@@ -73,8 +73,7 @@
         }
 
         /* =============================================
-           NAVBAR — 21st.dev "Floating Navbar" Style
-           Inspired by: Aceternity UI / Manu Arora
+           NAVBAR — Floating Style
         ============================================= */
         @keyframes nav-slide-down {
             from {
@@ -288,7 +287,7 @@
             border-color: var(--primary) !important;
         }
 
-        /* Signature: elevation badge (mdpl) — encodes real elevation data, not decoration */
+        /* Elevation badge (mdpl) */
         .elevation-badge {
             position: absolute;
             top: 12px;
@@ -570,8 +569,7 @@
         }
 
         /* =============================================
-           21st.dev INTERACTIVE HOVER BUTTON COMPONENT
-           Inspired by: 21st.dev / MagicUI (@dillionverma)
+           INTERACTIVE HOVER BUTTON COMPONENT
         ============================================= */
         .btn-interactive {
             position: relative;
@@ -770,8 +768,7 @@
         }
 
         /* =========================================================
-           PAGINATION — di-recolor ke palet forest-green/gold situs
-           (sebelumnya masih warna asli referensi shadcn: slate/putih)
+           PAGINATION — Forest Green & Gold Theme
            ========================================================= */
         .pagination-21st-nav {
             display: flex;

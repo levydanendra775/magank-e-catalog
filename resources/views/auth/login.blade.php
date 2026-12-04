@@ -296,7 +296,7 @@
             display: block;
         }
 
-        /* 21st.dev Interactive Hover Button */
+        /* Interactive Hover Button */
         .btn-interactive {
             position: relative;
             display: inline-flex;
